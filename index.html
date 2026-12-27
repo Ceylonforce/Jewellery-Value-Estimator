@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devasurendra Gems &amp; Jewellers — Jewellery Costing System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mode="gold">
+  <!-- Top Navigation & Brand Bar -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-emblem">
+          <img src="assets/logo.png" alt="Devasurendra Jewellers (Private) Limited" class="brand-logo-img" />
+        </div>
+        <div>
+          <h1 class="brand-title">Devasurendra Jewellers (Private) Ltd.</h1>
+          <p class="brand-sub">Jewellery Costing Workstation</p>
+        </div>
+      </div>
+
+      <nav class="mode-switcher" role="tablist" aria-label="Metal costing mode">
+        <button type="button" role="tab" id="tabGold" class="mode-tab active" aria-selected="true" data-mode-btn="gold">
+          <span class="mode-dot mode-dot-gold"></span>
+          Gold Costing
+        </button>
+        <button type="button" role="tab" id="tabSilver" class="mode-tab" aria-selected="false" data-mode-btn="silver">
+          <span class="mode-dot mode-dot-silver"></span>
+          Silver Costing
+        </button>
+      </nav>
+
+      <div class="bill-no-pill" title="Current Bill Number">
+        <span class="bill-no-label">Bill No</span>
+        <input type="text" id="billNumberInput" class="bill-no-input num" value="A 0000000" aria-label="Bill Number" autocomplete="off" />
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btnHistory" class="btn btn-ghost" title="View saved costings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>History</span>
+          <span id="historyCount" class="badge-count">0</span>
+        </button>
+        <button type="button" id="btnSave" class="btn btn-secondary" title="Save costing to history">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span>Save</span>
+        </button>
+        <button type="button" id="btnPrintRetail" class="btn btn-secondary" title="Preview and print costing sheet for Retail">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print for Retail</span>
+        </button>
+        <button type="button" id="btnPrintWholesale" class="btn btn-primary" title="Preview and print costing sheet for Wholesale">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print for Wholesale</span>
+        </button>
+        <button type="button" id="btnClear" class="btn btn-danger-ghost" title="Clear form values">
+          <span>Clear</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workstation -->
+  <main class="workspace no-print">
+    <!-- TIER 1: Article Identity & Metal Rates -->
+    <section class="tier-grid tier-top">
+      <!-- Left: Article Identity & Design Photo -->
+      <div class="card card-identity">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Article Details &amp; Design</h2>
+            <p class="card-subtitle">Classification, gem type &amp; reference photo</p>
+          </div>
+        </div>
+
+        <div class="identity-fields">
+          <div class="field">
+            <label for="articleType">Type of Article</label>
+            <select id="articleType" data-field="articleType"></select>
+          </div>
+
+          <div class="field">
+            <label for="gemType">Type of Gems</label>
+            <select id="gemType" data-field="gemType"></select>
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <input type="text" id="description" data-field="description" class="text-input" placeholder="Auto-filled from gem & article type" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="design-upload-block">
+          <div class="design-upload-header">
+            <span class="subtable-label">Article Design Photo</span>
+            <button type="button" id="btnRemoveImage" class="link-btn hidden">Remove</button>
+          </div>
+          <label for="imageInput" id="imageDropzone" class="image-dropzone">
+            <input type="file" id="imageInput" accept="image/*" class="sr-only" />
+            <div id="imagePlaceholder" class="image-placeholder">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Click or drop jewellery photo</span>
+              <small>Shown on printable costing sheet</small>
+            </div>
+            <img id="imagePreview" class="image-preview hidden" alt="Article design preview" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Right: Metal Rates & Alloy Mix -->
+      <div class="card card-metal">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="metalCardTitle">Gold Rate &amp; Purity Basis</h2>
+            <p class="card-subtitle" id="metalCardSub">24K Sovereign (8 gr) &amp; alloy mix calculation</p>
+          </div>
+          <div class="rate-pills">
+            <div class="rate-pill">
+              <span class="rate-pill-label" id="lblMainRate">Sovereign Rate (8gr)</span>
+              <span class="rate-pill-value num" id="pillMainRate">Rs. 0.00</span>
+            </div>
+            <div class="rate-pill rate-pill-accent">
+              <span class="rate-pill-label">Per Gram</span>
+              <span class="rate-pill-value num" id="pillPerGram">Rs. 0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GOLD BASIS FIELDS -->
+        <div id="goldBasisSection" class="basis-grid">
+          <div class="field">
+            <label for="gold8g">Gold (24 KT &middot; 8 gr)</label>
+            <div class="input-group">
+              <span class="prefix">Rs.</span>
+              <input type="text" inputmode="decimal" id="gold8g" data-field="gold8g" placeholder="0.00" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="karat">Karat (KT)</label>
+            <div class="karat-row">
+              <div class="input-group">
+                <input type="text" inputmode="decimal" id="karat" data-field="karat" placeholder="22" autocomplete="off" />
+                <span class="suffix">KT</span>
+              </div>
+              <div class="karat-presets" id="karatPresets" aria-label="Quick karat presets"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="goldType">Gold Type</label>
+            <select id="goldType" data-field="goldType"></select>
+          </div>
+
+          <div class="field">
+            <label for="addMetalGrams">Add Metal</label>
+            <div class="input-group readonly">
+              <input type="text" id="addMetalGrams" readonly tabindex="-1" value="0.00" />
+              <span class="suffix">gr</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="goldSovereignRate" id="lblGoldSovereignRate">22 KT Sovereign Rate (8 gr)</label>
+            <div class="input-group readonly">
+              <span class="prefix">Rs.</span>
+              <input type="text" id="goldSovereignRate" readonly tabindex="-1" value="0.00" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="goldPerGram">Per Gram <span class="hint">(editable)</span></label>
+            <div class="input-group">
+              <span class="prefix">Rs.</span>
+              <input type="text" inputmode="decimal" id="goldPerGram" data-field="perGramOverride" placeholder="Auto" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SILVER BASIS FIELDS -->
+        <div id="silverBasisSection" class="basis-grid hidden">
+          <div class="field">
+            <label for="silverTolaRate">TOLA Rate (11.6 gr)</label>
+            <div class="input-group">
+              <span class="prefix">Rs.</span>
+              <input type="text" inputmode="decimal" id="silverTolaRate" data-field="tolaRate" placeholder="0.00" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="silverPerGram">Per Gram</label>
+            <div class="input-group">
+              <span class="prefix">Rs.</span>
+              <input type="text" inputmode="decimal" id="silverPerGram" data-field="perGramRate" placeholder="0.00" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="silverMixedTola">Mixed Tola Rate</label>
+            <div class="input-group readonly">
+              <span class="prefix">Rs.</span>
+              <input type="text" id="silverMixedTola" readonly tabindex="-1" value="0.00" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="silverMixedPerGram">Mixed Per Gram</label>
+            <div class="input-group readonly">
+              <span class="prefix">Rs.</span>
+              <input type="text" id="silverMixedPerGram" readonly tabindex="-1" value="0.00" />
+            </div>
+          </div>
+        </div>
+
+        <!-- ADDED METALS MIX TABLE -->
+        <div class="subtable-wrap">
+          <div class="subtable-label">Added Metal Details</div>
+          <table class="data-table metal-mix-table">
+            <thead>
+              <tr>
+                <th>Metal</th>
+                <th class="col-num">Rate (Rs. / gr)</th>
+                <th class="col-num">Weight (gr)</th>
+                <th class="col-num">Calculated Cost (Rs.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-label">Silver</td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="silverRate" data-field="silverRate" placeholder="0" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="silverGrams" data-field="silverGrams" placeholder="0" autocomplete="off" />
+                    <span class="suffix">gr</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact readonly">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" id="silverCost" readonly tabindex="-1" value="0.00" />
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="row-label">Copper</td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="copperRate" data-field="copperRate" placeholder="0" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="copperGrams" data-field="copperGrams" placeholder="0" autocomplete="off" />
+                    <span class="suffix">gr</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact readonly">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" id="copperCost" readonly tabindex="-1" value="0.00" />
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="row-label">Alloy</td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="alloyRate" data-field="alloyRate" placeholder="0" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="alloyGrams" data-field="alloyGrams" placeholder="0" autocomplete="off" />
+                    <span class="suffix">gr</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact readonly">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" id="alloyCost" readonly tabindex="-1" value="0.00" />
+                  </div>
+                </td>
+              </tr>
+              <tr id="palladiumRow">
+                <td class="row-label">Palladium</td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="palladiumRate" data-field="palladiumRate" placeholder="0" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="palladiumGrams" data-field="palladiumGrams" placeholder="0" autocomplete="off" />
+                    <span class="suffix">gr</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact readonly">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" id="palladiumCost" readonly tabindex="-1" value="0.00" />
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="metal-mix-total">
+                <td class="row-label">Total</td>
+                <td class="col-muted">&mdash;</td>
+                <td>
+                  <div class="input-group compact readonly highlight">
+                    <input type="text" id="totalAddedMetalGrams" readonly tabindex="-1" value="0" />
+                    <span class="suffix">gr</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact readonly highlight">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" id="totalAddedMetalCost" readonly tabindex="-1" value="0.00" />
+                  </div>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIER 2: Weights & Cost Breakdown -->
+    <section class="tier-grid tier-middle">
+      <!-- Left: Details of Article (Weights) -->
+      <div class="card card-weights">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Details of Article</h2>
+            <p class="card-subtitle">Lot quantity, gem deduction &amp; wastage</p>
+          </div>
+        </div>
+
+        <div class="weights-list">
+          <div class="weight-row">
+            <label for="pieces">Number of Articles</label>
+            <div class="input-group">
+              <input type="number" min="1" step="1" inputmode="numeric" id="pieces" data-field="pieces" placeholder="1" autocomplete="off" />
+              <span class="suffix">pcs</span>
+            </div>
+          </div>
+
+          <div class="weight-row">
+            <label for="totalWeight">Total Weight</label>
+            <div class="input-group">
+              <input type="text" inputmode="decimal" id="totalWeight" data-field="totalWeight" placeholder="0.000" autocomplete="off" />
+              <span class="suffix">gr</span>
+            </div>
+          </div>
+
+          <div class="weight-row weight-row-split">
+            <label for="gemWeightCt">Gems Weight</label>
+            <div class="split-inputs">
+              <div class="input-group">
+                <input type="text" inputmode="decimal" id="gemWeightCt" data-field="gemWeightCt" placeholder="0.00" autocomplete="off" />
+                <span class="suffix">Ct.</span>
+              </div>
+              <div class="input-group">
+                <input type="text" inputmode="decimal" id="gemWeightGrams" data-field="gemWeightGramsOverride" placeholder="0.000" autocomplete="off" />
+                <span class="suffix">gr</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="weight-row">
+            <label for="netWeight" id="lblNetWeight">Net Gold Weight</label>
+            <div class="input-group readonly">
+              <input type="text" id="netWeight" readonly tabindex="-1" value="0" />
+              <span class="suffix">gr</span>
+            </div>
+          </div>
+
+          <div class="weight-row weight-row-split">
+            <label for="wastagePercent">Wastage</label>
+            <div class="split-inputs">
+              <div class="input-group">
+                <input type="text" inputmode="decimal" id="wastagePercent" data-field="wastagePercent" placeholder="0" autocomplete="off" />
+                <span class="suffix">%</span>
+              </div>
+              <div class="input-group readonly">
+                <input type="text" id="wastageGrams" readonly tabindex="-1" value="0" />
+                <span class="suffix">gr</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="weight-row">
+            <label for="otherWastage">Other Wastage</label>
+            <div class="input-group">
+              <input type="text" inputmode="decimal" id="otherWastage" data-field="otherWastage" placeholder="0.000" autocomplete="off" />
+              <span class="suffix">gr</span>
+            </div>
+          </div>
+
+          <div class="weight-row weight-row-highlight">
+            <label for="grossWeight">Gross Weight</label>
+            <div class="input-group readonly highlight">
+              <input type="text" id="grossWeight" readonly tabindex="-1" value="0" />
+              <span class="suffix">gr</span>
+            </div>
+          </div>
+
+          <div class="weight-row">
+            <label for="averageWeight">Each Article Weight</label>
+            <div class="input-group readonly">
+              <input type="text" id="averageWeight" readonly tabindex="-1" value="0" />
+              <span class="suffix">gr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Cost of Article -->
+      <div class="card card-costs">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Cost of Article</h2>
+            <p class="card-subtitle">Lot totals and automatic per-article breakdown</p>
+          </div>
+        </div>
+
+        <div class="cost-table-wrap">
+          <table class="data-table cost-table">
+            <thead>
+              <tr>
+                <th>Cost Component</th>
+                <th class="col-num">Per Cts. (Rs.)</th>
+                <th class="col-num">Total Wt. (Ct.)</th>
+                <th class="col-num">Total Amount (Rs.)</th>
+                <th class="col-num">Each (Rs.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="cost-row-metal">
+                <td class="row-label" id="lblMetalValue">Gold Value</td>
+                <td class="col-muted">&mdash;</td>
+                <td class="col-muted num" id="cellMetalWeight">0 gr</td>
+                <td>
+                  <div class="input-group compact readonly">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" id="metalValue" readonly tabindex="-1" value="0.00" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact readonly">
+                    <input type="text" id="eachMetalValue" readonly tabindex="-1" value="0.00" />
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="row-label" id="lblGemValue">Gems Value</td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="gemRatePerCt" data-field="gemRatePerCt" placeholder="0" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="gemCostCt" data-field="gemCostCt" placeholder="0" autocomplete="off" />
+                    <span class="suffix">Ct.</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="gemTotal" data-field="gemTotalDirect" placeholder="0.00" autocomplete="off" title="Auto-calculated, or enter total to back-calculate Per Cts." />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact readonly">
+                    <input type="text" id="eachGemTotal" readonly tabindex="-1" value="0.00" />
+                  </div>
+                </td>
+              </tr>
+
+              <tr id="secondGemRow">
+                <td class="row-label" id="lblSecondGem">Diamond Value</td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="secondGemRatePerCt" data-field="secondGemRatePerCt" placeholder="0" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="secondGemCostCt" data-field="secondGemCostCt" placeholder="0" autocomplete="off" />
+                    <span class="suffix">Ct.</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="secondGemTotal" data-field="secondGemTotalDirect" placeholder="0.00" autocomplete="off" title="Auto-calculated, or enter total to back-calculate Per Cts." />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact readonly">
+                    <input type="text" id="eachSecondGemTotal" readonly tabindex="-1" value="0.00" />
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="row-label">Labour Charges</td>
+                <td class="col-muted">&mdash;</td>
+                <td class="col-muted">&mdash;</td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="labour" data-field="labour" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="eachLabour" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="row-label">Stone Settings</td>
+                <td class="col-muted">&mdash;</td>
+                <td class="col-muted">&mdash;</td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="stoneSetting" data-field="stoneSetting" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="eachStoneSetting" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="row-label">Gem Cutting Wastage</td>
+                <td class="col-muted">&mdash;</td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="gemCuttingWastageWeightCt" data-field="gemCuttingWastageWeightCt" placeholder="0" autocomplete="off" />
+                    <span class="suffix">Ct.</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="gemCuttingWastage" data-field="gemCuttingWastage" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="eachGemCuttingWastage" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="row-label">Gem Cutting Charges</td>
+                <td class="col-muted">&mdash;</td>
+                <td class="col-muted">&mdash;</td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="gemCuttingCharges" data-field="gemCuttingCharges" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="eachGemCuttingCharges" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="row-label">Plating Charges</td>
+                <td class="col-muted">&mdash;</td>
+                <td class="col-muted">&mdash;</td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="plating" data-field="plating" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="eachPlating" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="row-label">Testing Charges</td>
+                <td class="col-muted">&mdash;</td>
+                <td class="col-muted">&mdash;</td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="testing" data-field="testing" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="eachTesting" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="row-label">Other Charges</td>
+                <td class="col-muted">&mdash;</td>
+                <td class="col-muted">&mdash;</td>
+                <td>
+                  <div class="input-group compact">
+                    <span class="prefix">Rs.</span>
+                    <input type="text" inputmode="decimal" id="otherCharges" data-field="otherCharges" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+                <td>
+                  <div class="input-group compact">
+                    <input type="text" inputmode="decimal" id="eachOtherCharges" placeholder="0.00" autocomplete="off" />
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIER 3: Totals & Profit Summary -->
+    <section class="summary-bar">
+      <div class="summary-group summary-lot">
+        <div class="summary-group-tag">Lot Summary</div>
+        <div class="summary-metrics">
+          <div class="metric">
+            <span class="metric-label">Cost of Articles</span>
+            <span class="metric-value num" id="outTotalCost">Rs. 0.00</span>
+          </div>
+
+          <div class="metric metric-input">
+            <label for="profitPercent" class="metric-label">Profit (%)</label>
+            <div class="input-group compact">
+              <input type="text" inputmode="decimal" id="profitPercent" data-field="profitPercent" placeholder="0" autocomplete="off" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Profit Amount</span>
+            <span class="metric-value num" id="outProfitAmount">Rs. 0.00</span>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Cost + Profit (Total)</span>
+            <span class="metric-value num strong" id="outTotalWithProfit">Rs. 0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-group summary-each">
+        <div class="summary-group-tag">Each Article</div>
+        <div class="summary-metrics">
+          <div class="metric">
+            <span class="metric-label">No. of Articles</span>
+            <span class="metric-value num" id="outPieces">0</span>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Article Cost</span>
+            <span class="metric-value num" id="outCostPerArticle">Rs. 0.00</span>
+          </div>
+
+          <div class="metric metric-hero">
+            <span class="metric-label">Article Cost with Profit</span>
+            <span class="metric-value num" id="outCostPerArticleWithProfit">Rs. 0.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clear Confirmation Modal (Matches WinForms Yes=Clear All / No=Keep Rates) -->
+  <div id="clearModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="modal-card modal-sm">
+      <h3 id="clearModalTitle">Clear Costing Form</h3>
+      <p class="modal-desc">Choose whether to clear only the current article details (keeping your metal &amp; karat rates) or reset every field.</p>
+      <div class="modal-actions-stack">
+        <button type="button" id="btnClearArticleOnly" class="btn btn-secondary btn-full">New Article (Keep Metal Rates)</button>
+        <button type="button" id="btnClearAll" class="btn btn-danger btn-full">Clear All Values</button>
+        <button type="button" id="btnCancelClear" class="btn btn-ghost btn-full">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Preview Modal -->
+  <div id="printModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-toolbar">
+        <div>
+          <h3 id="printModalTitle">Costing Sheet Preview</h3>
+          <p class="modal-sub">Formatted for A4 printing &amp; PDF export</p>
+        </div>
+        <div class="modal-toolbar-actions">
+          <button type="button" id="btnDoPrint" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print / Save PDF
+          </button>
+          <button type="button" id="btnClosePrint" class="btn btn-ghost">Close</button>
+        </div>
+      </div>
+      <div id="printPreviewBody" class="print-preview-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Saved Costings Slide-Over Drawer -->
+  <div id="historyDrawerBackdrop" class="drawer-backdrop hidden no-print">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="historyDrawerTitle">
+      <div class="drawer-header">
+        <div>
+          <h3 id="historyDrawerTitle">Saved Costings</h3>
+          <p class="modal-sub">Stored locally in your browser</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" id="btnClearHistory" class="btn btn-danger-ghost">Clear History</button>
+          <button type="button" id="btnCloseHistory" class="btn btn-ghost">Close</button>
+        </div>
+      </div>
+      <div class="drawer-search">
+        <input type="search" id="historySearch" class="text-input" placeholder="Search bill no. (e.g. A 0000001) or article..." autocomplete="off" />
+      </div>
+      <div class="drawer-filters">
+        <button type="button" class="filter-chip active" data-history-filter="all">All</button>
+        <button type="button" class="filter-chip" data-history-filter="gold">Gold</button>
+        <button type="button" class="filter-chip" data-history-filter="silver">Silver</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </aside>
+  </div>
+
+  <!-- Dedicated Print Container (only visible during window.print()) -->
+  <div id="printMount" class="print-only"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <!-- Gem Weight Mismatch Error Popup -->
+  <div id="gemMismatchPopup" class="mismatch-popup hidden no-print" role="alert" aria-live="assertive">
+    <div class="mismatch-popup-icon" aria-hidden="true">!</div>
+    <div class="mismatch-popup-body">
+      <div class="mismatch-popup-title">The total gem weight doesn't match</div>
+      <div class="mismatch-popup-detail" id="gemMismatchDetail"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
