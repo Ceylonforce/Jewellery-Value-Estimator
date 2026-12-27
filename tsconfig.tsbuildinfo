@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/constants.ts","./src/main.tsx","./src/types.ts","./src/components/formattednumberinput.tsx","./src/components/historydrawer.tsx","./src/components/printsheet.tsx","./src/components/settingsmodal.tsx","./src/utils/costing.ts","./src/utils/format.ts","./src/utils/storage.ts"],"version":"5.9.3"}
