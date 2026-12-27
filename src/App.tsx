@@ -1218,7 +1218,7 @@ export default function App() {
                           className="rounded-xl border border-stone-200/90 bg-white p-3 transition-colors hover:border-stone-300"
                         >
                           <div className="grid grid-cols-12 items-end gap-2">
-                            <div className="col-span-12 sm:col-span-4">
+                            <div className="col-span-12 sm:col-span-3">
                               <label className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-stone-400">
                                 Gem Name
                               </label>
@@ -1273,8 +1273,8 @@ export default function App() {
                               />
                             </div>
 
-                            <div className="col-span-12 sm:col-span-2 flex items-center justify-between sm:justify-end gap-1.5 pt-1 sm:pt-0">
-                              <div className="text-right tabular-nums">
+                            <div className="col-span-12 sm:col-span-3 flex items-center justify-between sm:justify-end gap-1.5 pt-1 sm:pt-0">
+                              <div className="text-right tabular-nums whitespace-nowrap">
                                 <div className="font-mono text-xs font-bold text-stone-900">
                                   {formatInteger(rowRes?.total || 0)}
                                 </div>
@@ -1286,7 +1286,7 @@ export default function App() {
                                 <button
                                   type="button"
                                   onClick={() => removeGemRow(gem.id)}
-                                  className="cursor-pointer rounded-md p-1 text-stone-400 hover:bg-red-50 hover:text-red-600"
+                                  className="shrink-0 cursor-pointer rounded-md p-1 text-stone-400 hover:bg-red-50 hover:text-red-600"
                                   title="Remove gem row"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
