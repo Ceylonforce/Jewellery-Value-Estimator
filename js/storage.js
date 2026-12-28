@@ -122,6 +122,38 @@ export function clearAllHistory() {
   }
 }
 
+export function replaceHistory(records) {
+  const trimmed = Array.isArray(records) ? records.slice(0, 500) : [];
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
+  } catch {
+    const fallback = trimmed.map((item) => ({
+      ...item,
+      state: { ...(item.state || {}), imageDataUrl: null },
+    }));
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(fallback));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  for (const item of trimmed) {
+    if (item.billNumber) advanceBillSequence(item.billNumber);
+  }
+  return trimmed;
+}
+
+export function setStoredBillSeq(seq) {
+  const n = Math.max(0, Math.floor(Number(seq) || 0));
+  try {
+    const raw = localStorage.getItem(BILL_SEQ_KEY);
+    const current = raw !== null && raw !== '' ? parseInt(raw, 10) || 0 : 0;
+    localStorage.setItem(BILL_SEQ_KEY, String(Math.max(current, n)));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export function saveDraft(mode, state) {
   try {
     const drafts = loadAllDrafts();

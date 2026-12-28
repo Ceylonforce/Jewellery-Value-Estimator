@@ -20,10 +20,24 @@ import {
   saveToHistory,
   deleteFromHistory,
   clearAllHistory,
-  saveDraft,
+  saveDraft as saveLocalDraft,
   loadAllDrafts,
   getNextBillNumber,
+  replaceHistory,
+  parseBillSeq,
+  setStoredBillSeq,
 } from './storage.js';
+import {
+  fetchCostingsFromSupabase,
+  upsertCostingToSupabase,
+  upsertManyCostingsToSupabase,
+  deleteCostingFromSupabase,
+  clearAllCostingsInSupabase,
+  upsertBillSequenceToSupabase,
+  fetchBillSequenceFromSupabase,
+  upsertDraftToSupabase,
+  fetchDraftsFromSupabase,
+} from './supabase.js';
 
 function createDefaultGoldState() {
   return {
@@ -993,7 +1007,7 @@ function bindEvents() {
     window.print();
   });
 
-  // Save to History
+  // Save to History + Supabase
   $('btnSave').addEventListener('click', () => {
     const s = states[currentMode];
     const billNumber = ($('billNumberInput').value || '').trim() || getNextBillNumber();
@@ -1003,7 +1017,7 @@ function bindEvents() {
       s.description ||
       [s.gemType, s.articleType].filter(Boolean).join(' ') ||
       (currentMode === 'gold' ? 'Untitled Gold Article' : 'Untitled Silver Article');
-    saveToHistory({
+    const saved = saveToHistory({
       mode: currentMode,
       billNumber,
       title,
@@ -1011,10 +1025,19 @@ function bindEvents() {
       totalCost: calc.totalCost,
       costPerArticle: calc.costPerArticle,
       costPerArticleWithProfit: calc.costPerArticleWithProfit,
+      calculations: calc,
       state: { ...s, billNumber },
     });
     updateHistoryBadge();
-    showToast(`Saved ${billNumber} ("${title}") to history`);
+    showToast(`Saved ${billNumber} ("${title}")`);
+
+    upsertCostingToSupabase(saved)
+      .then(() => {
+        const seq = parseBillSeq(billNumber);
+        if (seq !== null) return upsertBillSequenceToSupabase(seq + 1);
+      })
+      .then(() => setSyncStatus(true, 'Supabase Synced'))
+      .catch(() => setSyncStatus(false, 'Offline (Saved Local)'));
   });
 
   $('billNumberInput').addEventListener('input', (e) => {
@@ -1049,11 +1072,14 @@ function bindEvents() {
     states.gold.billNumber = freshBill;
     states.silver.billNumber = freshBill;
     $('billNumberInput').value = freshBill;
-    saveDraft('gold', states.gold);
-    saveDraft('silver', states.silver);
+    saveLocalDraft('gold', states.gold);
+    saveLocalDraft('silver', states.silver);
     updateHistoryBadge();
     renderHistoryList();
     showToast(`History cleared — bill number reset to ${freshBill}`);
+    clearAllCostingsInSupabase()
+      .then(() => setSyncStatus(true, 'Supabase Synced'))
+      .catch(() => setSyncStatus(false, 'Offline (Local)'));
   });
   $('historyDrawerBackdrop').addEventListener('click', (e) => {
     if (e.target === $('historyDrawerBackdrop')) {
@@ -1166,6 +1192,9 @@ function renderHistoryList() {
       deleteFromHistory(item.id);
       updateHistoryBadge();
       renderHistoryList();
+      deleteCostingFromSupabase(item.id)
+        .then(() => setSyncStatus(true, 'Supabase Synced'))
+        .catch(() => setSyncStatus(false, 'Offline (Local)'));
     });
 
     listEl.appendChild(card);
@@ -1181,8 +1210,82 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
 }
 
+function setSyncStatus(online, label) {
+  const pill = $('syncStatusPill');
+  const text = $('syncStatusText');
+  if (!pill || !text) return;
+  pill.classList.remove('sync-connecting', 'sync-online', 'sync-offline');
+  pill.classList.add(online ? 'sync-online' : 'sync-offline');
+  text.textContent = label;
+}
+
+let draftSyncTimer = null;
+function saveDraft(mode, state) {
+  saveLocalDraft(mode, state);
+  clearTimeout(draftSyncTimer);
+  draftSyncTimer = setTimeout(() => {
+    upsertDraftToSupabase(mode, state)
+      .then(() => setSyncStatus(true, 'Supabase Synced'))
+      .catch(() => setSyncStatus(false, 'Offline (Local)'));
+  }, 1500);
+}
+
+async function initSupabaseSync() {
+  try {
+    const [remoteCostings, remoteSeq, remoteDrafts] = await Promise.all([
+      fetchCostingsFromSupabase(),
+      fetchBillSequenceFromSupabase(),
+      fetchDraftsFromSupabase(),
+    ]);
+
+    const localCostings = loadHistory();
+    const remoteIds = new Set(remoteCostings.map((r) => r.id));
+    const localOnly = localCostings.filter((l) => !remoteIds.has(l.id));
+
+    if (localOnly.length > 0) {
+      await upsertManyCostingsToSupabase(localOnly);
+    }
+
+    const mergedMap = new Map();
+    for (const item of [...remoteCostings, ...localOnly]) {
+      const prev = mergedMap.get(item.id);
+      if (!prev || new Date(item.savedAt) > new Date(prev.savedAt)) {
+        mergedMap.set(item.id, item);
+      }
+    }
+    const merged = Array.from(mergedMap.values()).sort(
+      (a, b) => new Date(b.savedAt) - new Date(a.savedAt)
+    );
+
+    replaceHistory(merged);
+    if (remoteSeq > 0) setStoredBillSeq(remoteSeq);
+
+    const nextBill = getNextBillNumber();
+    if (!states.gold.gold8g && !states.gold.totalWeight && remoteDrafts.gold) {
+      states.gold = { ...createDefaultGoldState(), ...remoteDrafts.gold };
+    }
+    if (!states.silver.tolaRate && !states.silver.totalWeight && remoteDrafts.silver) {
+      states.silver = { ...createDefaultSilverState(), ...remoteDrafts.silver };
+    }
+    if (!states.gold.billNumber || states.gold.billNumber === 'A 0000000') {
+      states.gold.billNumber = nextBill;
+    }
+    if (!states.silver.billNumber || states.silver.billNumber === 'A 0000000') {
+      states.silver.billNumber = nextBill;
+    }
+
+    updateHistoryBadge();
+    hydrateInputsFromState();
+    recalculateAndRender();
+    setSyncStatus(true, 'Supabase Synced');
+  } catch {
+    setSyncStatus(false, 'Offline (Local)');
+  }
+}
+
 // Boot
 initStaticControls();
 bindEvents();
 updateHistoryBadge();
 syncModeUI();
+initSupabaseSync();

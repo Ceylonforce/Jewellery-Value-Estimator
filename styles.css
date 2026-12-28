@@ -241,6 +241,47 @@ input[readonly] {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.sync-pill.sync-online {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.sync-pill.sync-online .sync-dot {
+  background: #10b981;
+}
+
+.sync-pill.sync-offline {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.sync-pill.sync-offline .sync-dot {
+  background: #f59e0b;
+}
+
 /* Buttons */
 .header-actions {
   display: flex;
