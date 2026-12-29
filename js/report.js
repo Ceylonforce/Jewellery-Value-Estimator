@@ -101,10 +101,10 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
             <table class="report-kv">
               <tr><td>Article Type</td><td class="val">${esc(displayArticle)}</td></tr>
               <tr><td>Gold Type</td><td class="val">${esc(state.goldType || '—')}</td></tr>
-              <tr><td>Gold (24 KT · 8 gr)</td><td class="val num">Rs. ${formatCurrency(parseNum(state.gold8g))}</td></tr>
+              <tr><td>Gold (24 KT · 8 g)</td><td class="val num">Rs. ${formatCurrency(parseNum(state.gold8g))}</td></tr>
               <tr><td>Karat</td><td class="val num">${state.karat ? `${esc(state.karat)} KT` : '—'}</td></tr>
-              <tr><td>Add Metal</td><td class="val num">${formatWeight(calc.addMetalGrams, 3)} gr</td></tr>
-              <tr><td>${state.karat ? `${esc(state.karat)} KT ` : ''}Sovereign Rate (8 gr)</td><td class="val num strong">Rs. ${formatCurrency(calc.sovereignRate)}</td></tr>
+              <tr><td>Add Metal</td><td class="val num">${formatWeight(calc.addMetalGrams, 3)} g</td></tr>
+              <tr><td>${state.karat ? `${esc(state.karat)} KT ` : ''}Sovereign Rate (8 g)</td><td class="val num strong">Rs. ${formatCurrency(calc.sovereignRate)}</td></tr>
               <tr><td>Per Gram Rate</td><td class="val num strong">Rs. ${formatCurrency(calc.perGramRate)}</td></tr>
             </table>
           </div>
@@ -113,7 +113,7 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
             <h3>Added Metal Details</h3>
             <table class="report-table compact">
               <thead>
-                <tr><th>Metal</th><th class="num">Rate (Rs./gr)</th><th class="num">Weight (gr)</th><th class="num">Cost (Rs.)</th></tr>
+                <tr><th>Metal</th><th class="num">Rate (Rs.)</th><th class="num">Weight (g)</th><th class="num">Cost (Rs.)</th></tr>
               </thead>
               <tbody>
                 <tr>
@@ -145,7 +145,7 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
                 <tr class="report-table-total">
                   <td>Total</td>
                   <td class="num muted">—</td>
-                  <td class="num">${formatWeight(calc.totalAddedMetalGrams, 3)} gr</td>
+                  <td class="num">${formatWeight(calc.totalAddedMetalGrams, 3)} g</td>
                   <td class="num">Rs. ${formatCurrency(calc.totalAddedMetalCost)}</td>
                 </tr>
               </tfoot>
@@ -158,13 +158,13 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
             <h3>Details of Article (Weights)</h3>
             <table class="report-kv">
               <tr><td>No. of Articles</td><td class="val num strong">${esc(state.pieces || '—')}</td></tr>
-              <tr><td>Total Weight</td><td class="val num">${formatWeight(parseNum(state.totalWeight), 3)} gr</td></tr>
-              <tr><td>Gems Weight</td><td class="val num">${formatWeight(parseNum(state.gemWeightCt), 3)} Ct. &nbsp;/&nbsp; ${formatWeight(calc.gemWeightGrams, 3)} gr</td></tr>
-              <tr><td>Net Gold Weight</td><td class="val num">${formatWeight(calc.netWeight, 3)} gr</td></tr>
-              <tr><td>Wastage (${formatWeight(parseNum(state.wastagePercent), 2)}%)</td><td class="val num">${formatWeight(calc.wastageGrams, 3)} gr</td></tr>
-              <tr><td>Other Wastage</td><td class="val num">${formatWeight(parseNum(state.otherWastage), 3)} gr</td></tr>
-              <tr><td>Gross Weight</td><td class="val num">${formatWeight(calc.grossWeight, 3)} gr</td></tr>
-              <tr><td>Each Article Weight</td><td class="val num">${formatWeight(calc.averageWeight, 3)} gr</td></tr>
+              <tr><td>Total Weight</td><td class="val num">${formatWeight(parseNum(state.totalWeight), 3)} g</td></tr>
+              <tr><td>Gems Weight</td><td class="val num">${formatWeight(parseNum(state.gemWeightCt), 3)} Ct. &nbsp;/&nbsp; ${formatWeight(calc.gemWeightGrams, 3)} g</td></tr>
+              <tr><td>Net Gold Weight</td><td class="val num">${formatWeight(calc.netWeight, 3)} g</td></tr>
+              <tr><td>Wastage (${formatWeight(parseNum(state.wastagePercent), 2)}%)</td><td class="val num">${formatWeight(calc.wastageGrams, 3)} g</td></tr>
+              <tr><td>Other Wastage</td><td class="val num">${formatWeight(parseNum(state.otherWastage), 3)} g</td></tr>
+              <tr><td>Gross Weight</td><td class="val num">${formatWeight(calc.grossWeight, 3)} g</td></tr>
+              <tr><td>Each Article Weight</td><td class="val num">${formatWeight(calc.averageWeight, 3)} g</td></tr>
             </table>
           </div>
 
@@ -175,7 +175,7 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
                 <tr>
                   <th>Cost Component</th>
                   <th class="num">Price per Ct</th>
-                  <th class="num">Weight (Ct/gr)</th>
+                  <th class="num">Weight (Ct/g)</th>
                   <th class="num">Single Article</th>
                   <th class="num">Total Value (Rs.)</th>
                 </tr>
@@ -184,7 +184,7 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
                 <tr>
                   <td>Gold Value</td>
                   <td class="num muted">—</td>
-                  <td class="num muted">${formatWeight(calc.grossWeight, 3)} gr</td>
+                  <td class="num muted">${formatWeight(calc.grossWeight, 3)} g</td>
                   <td class="num">${formatCurrency(calc.each.goldValue)}</td>
                   <td class="num strong">${formatCurrency(calc.goldValue)}</td>
                 </tr>
@@ -334,7 +334,7 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
           <h3>Silver &amp; Tola Basis</h3>
           <table class="report-kv">
             <tr><td>Article Type</td><td class="val">${esc(displayArticle)}</td></tr>
-            <tr><td>TOLA Rate (11.6 gr)</td><td class="val num">Rs. ${formatCurrency(calc.tolaRate)}</td></tr>
+            <tr><td>TOLA Rate (11.6 g)</td><td class="val num">Rs. ${formatCurrency(calc.tolaRate)}</td></tr>
             <tr><td>Per Gram Rate</td><td class="val num strong">Rs. ${formatCurrency(calc.perGramRate)}</td></tr>
             <tr><td>Mixed Tola Rate</td><td class="val num">Rs. ${formatCurrency(calc.mixedTolaRate)}</td></tr>
             <tr><td>Mixed Per Gram</td><td class="val num">Rs. ${formatCurrency(calc.mixedPerGramRate)}</td></tr>
@@ -345,7 +345,7 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
           <h3>Added Metal Details</h3>
           <table class="report-table compact">
             <thead>
-              <tr><th>Metal</th><th class="num">Rate (Rs./gr)</th><th class="num">Weight (gr)</th><th class="num">Cost (Rs.)</th></tr>
+              <tr><th>Metal</th><th class="num">Rate (Rs.)</th><th class="num">Weight (g)</th><th class="num">Cost (Rs.)</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -371,7 +371,7 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
               <tr class="report-table-total">
                 <td>Total</td>
                 <td class="num muted">—</td>
-                <td class="num">${formatWeight(calc.totalAddedMetalGrams, 3)} gr</td>
+                <td class="num">${formatWeight(calc.totalAddedMetalGrams, 3)} g</td>
                 <td class="num">Rs. ${formatCurrency(calc.totalAddedMetalCost)}</td>
               </tr>
             </tfoot>
@@ -384,13 +384,13 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
           <h3>Details of Article (Weights)</h3>
           <table class="report-kv">
             <tr><td>No. of Articles</td><td class="val num strong">${esc(state.pieces || '—')}</td></tr>
-            <tr><td>Total Weight</td><td class="val num">${formatWeight(parseNum(state.totalWeight), 3)} gr</td></tr>
-            <tr><td>Gems Weight</td><td class="val num">${formatWeight(parseNum(state.gemWeightCt), 3)} Ct. &nbsp;/&nbsp; ${formatWeight(calc.gemWeightGrams, 3)} gr</td></tr>
-            <tr><td>Net Silver Weight</td><td class="val num">${formatWeight(calc.netWeight, 3)} gr</td></tr>
-            <tr><td>Wastage (${formatWeight(parseNum(state.wastagePercent), 2)}%)</td><td class="val num">${formatWeight(calc.wastageGrams, 3)} gr</td></tr>
-            <tr><td>Other Wastage</td><td class="val num">${formatWeight(parseNum(state.otherWastage), 3)} gr</td></tr>
-            <tr><td>Gross Weight</td><td class="val num">${formatWeight(calc.grossWeight, 3)} gr</td></tr>
-            <tr><td>Each Article Weight</td><td class="val num">${formatWeight(calc.averageWeight, 3)} gr</td></tr>
+            <tr><td>Total Weight</td><td class="val num">${formatWeight(parseNum(state.totalWeight), 3)} g</td></tr>
+            <tr><td>Gems Weight</td><td class="val num">${formatWeight(parseNum(state.gemWeightCt), 3)} Ct. &nbsp;/&nbsp; ${formatWeight(calc.gemWeightGrams, 3)} g</td></tr>
+            <tr><td>Net Silver Weight</td><td class="val num">${formatWeight(calc.netWeight, 3)} g</td></tr>
+            <tr><td>Wastage (${formatWeight(parseNum(state.wastagePercent), 2)}%)</td><td class="val num">${formatWeight(calc.wastageGrams, 3)} g</td></tr>
+            <tr><td>Other Wastage</td><td class="val num">${formatWeight(parseNum(state.otherWastage), 3)} g</td></tr>
+            <tr><td>Gross Weight</td><td class="val num">${formatWeight(calc.grossWeight, 3)} g</td></tr>
+            <tr><td>Each Article Weight</td><td class="val num">${formatWeight(calc.averageWeight, 3)} g</td></tr>
           </table>
         </div>
 
@@ -401,7 +401,7 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
               <tr>
                 <th>Cost Component</th>
                 <th class="num">Price per Ct</th>
-                <th class="num">Weight (Ct/gr)</th>
+                <th class="num">Weight (Ct/g)</th>
                 <th class="num">Single Article</th>
                 <th class="num">Total Value (Rs.)</th>
               </tr>
@@ -410,7 +410,7 @@ export function buildReportHtml(mode, state, calc, variant = 'wholesale') {
               <tr>
                 <td>Silver Value</td>
                 <td class="num muted">—</td>
-                <td class="num muted">${formatWeight(calc.grossWeight, 3)} gr</td>
+                <td class="num muted">${formatWeight(calc.grossWeight, 3)} g</td>
                 <td class="num">${formatCurrency(calc.each.silverValue)}</td>
                 <td class="num strong">${formatCurrency(calc.silverValue)}</td>
               </tr>

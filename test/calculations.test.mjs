@@ -126,12 +126,12 @@ test('Gold Costing: auto Gem Cutting Wastage excludes Diamond', () => {
     gemType: 'Blue Sapphire & Diamond',
     gemRatePerCt: '25000',
     gemCostCt: '1',
-    gemCuttingWastageWeightCt: '1', // (25000 / 100) * 1 = 250
+    gemCuttingWastageWeightCt: '1', // 25000 * 1 = 25000
     diamondRatePerCt: '120000',
     diamondCostCt: '0.2', // excluded
     pieces: '1',
   });
-  assert.equal(res.totalCost, 250 + 25000 + 24000);
+  assert.equal(res.totalCost, 25000 + 25000 + 24000);
 
   const diamondOnly = calculateGoldCosting({
     gemType: 'Diamond',

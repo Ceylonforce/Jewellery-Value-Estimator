@@ -118,11 +118,11 @@
         <div class="card-header">
           <div>
             <h2 class="card-title" id="metalCardTitle">Gold Rate &amp; Purity Basis</h2>
-            <p class="card-subtitle" id="metalCardSub">24K Sovereign (8 gr) &amp; alloy mix calculation</p>
+            <p class="card-subtitle" id="metalCardSub">24K Sovereign (8 g) &amp; alloy mix calculation</p>
           </div>
           <div class="rate-pills">
             <div class="rate-pill">
-              <span class="rate-pill-label" id="lblMainRate">Sovereign Rate (8gr)</span>
+              <span class="rate-pill-label" id="lblMainRate">Sovereign Rate (8g)</span>
               <span class="rate-pill-value num" id="pillMainRate">Rs. 0.00</span>
             </div>
             <div class="rate-pill rate-pill-accent">
@@ -135,7 +135,7 @@
         <!-- GOLD BASIS FIELDS -->
         <div id="goldBasisSection" class="basis-grid">
           <div class="field">
-            <label for="gold8g">Gold (24 KT &middot; 8 gr)</label>
+            <label for="gold8g">Gold (24 KT &middot; 8 g)</label>
             <div class="input-group">
               <span class="prefix">Rs.</span>
               <input type="text" inputmode="decimal" id="gold8g" data-field="gold8g" placeholder="0.00" autocomplete="off" />
@@ -162,12 +162,12 @@
             <label for="addMetalGrams">Add Metal</label>
             <div class="input-group readonly">
               <input type="text" id="addMetalGrams" readonly tabindex="-1" value="0.00" />
-              <span class="suffix">gr</span>
+              <span class="suffix">g</span>
             </div>
           </div>
 
           <div class="field">
-            <label for="goldSovereignRate" id="lblGoldSovereignRate">22 KT Sovereign Rate (8 gr)</label>
+            <label for="goldSovereignRate" id="lblGoldSovereignRate">22 KT Sovereign Rate (8 g)</label>
             <div class="input-group readonly">
               <span class="prefix">Rs.</span>
               <input type="text" id="goldSovereignRate" readonly tabindex="-1" value="0.00" />
@@ -186,7 +186,7 @@
         <!-- SILVER BASIS FIELDS -->
         <div id="silverBasisSection" class="basis-grid hidden">
           <div class="field">
-            <label for="silverTolaRate">TOLA Rate (11.6 gr)</label>
+            <label for="silverTolaRate">TOLA Rate (11.6 g)</label>
             <div class="input-group">
               <span class="prefix">Rs.</span>
               <input type="text" inputmode="decimal" id="silverTolaRate" data-field="tolaRate" placeholder="0.00" autocomplete="off" />
@@ -225,8 +225,8 @@
             <thead>
               <tr>
                 <th>Metal</th>
-                <th class="col-num">Rate (Rs. / gr)</th>
-                <th class="col-num">Weight (gr)</th>
+                <th class="col-num">Rate (Rs.)</th>
+                <th class="col-num">Weight (g)</th>
                 <th class="col-num">Calculated Cost (Rs.)</th>
               </tr>
             </thead>
@@ -242,7 +242,7 @@
                 <td>
                   <div class="input-group compact">
                     <input type="text" inputmode="decimal" id="silverGrams" data-field="silverGrams" placeholder="0" autocomplete="off" />
-                    <span class="suffix">gr</span>
+                    <span class="suffix">g</span>
                   </div>
                 </td>
                 <td>
@@ -263,7 +263,7 @@
                 <td>
                   <div class="input-group compact">
                     <input type="text" inputmode="decimal" id="copperGrams" data-field="copperGrams" placeholder="0" autocomplete="off" />
-                    <span class="suffix">gr</span>
+                    <span class="suffix">g</span>
                   </div>
                 </td>
                 <td>
@@ -284,7 +284,7 @@
                 <td>
                   <div class="input-group compact">
                     <input type="text" inputmode="decimal" id="alloyGrams" data-field="alloyGrams" placeholder="0" autocomplete="off" />
-                    <span class="suffix">gr</span>
+                    <span class="suffix">g</span>
                   </div>
                 </td>
                 <td>
@@ -305,7 +305,7 @@
                 <td>
                   <div class="input-group compact">
                     <input type="text" inputmode="decimal" id="palladiumGrams" data-field="palladiumGrams" placeholder="0" autocomplete="off" />
-                    <span class="suffix">gr</span>
+                    <span class="suffix">g</span>
                   </div>
                 </td>
                 <td>
@@ -323,7 +323,7 @@
                 <td>
                   <div class="input-group compact readonly highlight">
                     <input type="text" id="totalAddedMetalGrams" readonly tabindex="-1" value="0" />
-                    <span class="suffix">gr</span>
+                    <span class="suffix">g</span>
                   </div>
                 </td>
                 <td>
@@ -363,7 +363,7 @@
             <label for="totalWeight">Total Weight</label>
             <div class="input-group">
               <input type="text" inputmode="decimal" id="totalWeight" data-field="totalWeight" placeholder="0.000" autocomplete="off" />
-              <span class="suffix">gr</span>
+              <span class="suffix">g</span>
             </div>
           </div>
 
@@ -376,7 +376,7 @@
               </div>
               <div class="input-group">
                 <input type="text" inputmode="decimal" id="gemWeightGrams" data-field="gemWeightGramsOverride" placeholder="0.000" autocomplete="off" />
-                <span class="suffix">gr</span>
+                <span class="suffix">g</span>
               </div>
             </div>
           </div>
@@ -385,7 +385,7 @@
             <label for="netWeight" id="lblNetWeight">Net Gold Weight</label>
             <div class="input-group readonly">
               <input type="text" id="netWeight" readonly tabindex="-1" value="0" />
-              <span class="suffix">gr</span>
+              <span class="suffix">g</span>
             </div>
           </div>
 
@@ -398,7 +398,7 @@
               </div>
               <div class="input-group readonly">
                 <input type="text" id="wastageGrams" readonly tabindex="-1" value="0" />
-                <span class="suffix">gr</span>
+                <span class="suffix">g</span>
               </div>
             </div>
           </div>
@@ -407,7 +407,7 @@
             <label for="otherWastage">Other Wastage</label>
             <div class="input-group">
               <input type="text" inputmode="decimal" id="otherWastage" data-field="otherWastage" placeholder="0.000" autocomplete="off" />
-              <span class="suffix">gr</span>
+              <span class="suffix">g</span>
             </div>
           </div>
 
@@ -415,7 +415,7 @@
             <label for="grossWeight">Gross Weight</label>
             <div class="input-group readonly highlight">
               <input type="text" id="grossWeight" readonly tabindex="-1" value="0" />
-              <span class="suffix">gr</span>
+              <span class="suffix">g</span>
             </div>
           </div>
 
@@ -423,7 +423,7 @@
             <label for="averageWeight">Each Article Weight</label>
             <div class="input-group readonly">
               <input type="text" id="averageWeight" readonly tabindex="-1" value="0" />
-              <span class="suffix">gr</span>
+              <span class="suffix">g</span>
             </div>
           </div>
         </div>
@@ -453,7 +453,7 @@
               <tr class="cost-row-metal">
                 <td class="row-label" id="lblMetalValue">Gold Value</td>
                 <td class="col-muted">&mdash;</td>
-                <td class="col-muted num" id="cellMetalWeight">0 gr</td>
+                <td class="col-muted num" id="cellMetalWeight">0 g</td>
                 <td>
                   <div class="input-group compact readonly">
                     <span class="prefix">Rs.</span>

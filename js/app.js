@@ -189,9 +189,9 @@ function syncModeUI() {
     ? 'Gold Rate & Purity Basis'
     : 'Silver Rate & Tola Basis';
   $('metalCardSub').textContent = isGold
-    ? '24K Sovereign (8 gr) & alloy mix calculation'
-    : '1 Tola = 11.6 gr · Per-gram & mixed tola calculation';
-  $('lblMainRate').textContent = isGold ? 'Sovereign Rate (8gr)' : 'TOLA Rate (11.6gr)';
+    ? '24K Sovereign (8 g) & alloy mix calculation'
+    : '1 Tola = 11.6 g · Per-gram & mixed tola calculation';
+  $('lblMainRate').textContent = isGold ? 'Sovereign Rate (8g)' : 'TOLA Rate (11.6g)';
   $('lblNetWeight').textContent = isGold ? 'Net Gold Weight' : 'Net Silver Weight';
   $('lblMetalValue').textContent = isGold ? 'Gold Value' : 'Silver Value';
   $('lblSecondGem').textContent = isGold ? 'Diamond Value' : 'Other Gems';
@@ -327,7 +327,7 @@ function recalculateAndRender(activeEl = null) {
         : 0;
     const totalNonDiamondRate = gem1Rate + gem2Rate;
     const wastageWeightCt = Math.max(0, parseNum(s.gemCuttingWastageWeightCt));
-    const autoWastage = roundTo((totalNonDiamondRate / 100) * wastageWeightCt, 2);
+    const autoWastage = roundTo(totalNonDiamondRate * wastageWeightCt, 2);
     s.gemCuttingWastage = autoWastage > 0 ? String(autoWastage) : '';
     if (activeEl !== $('gemCuttingWastage')) {
       $('gemCuttingWastage').value = autoWastage > 0 ? formatCurrency(autoWastage, 2) : '';
@@ -337,8 +337,8 @@ function recalculateAndRender(activeEl = null) {
 
   if (currentMode === 'gold') {
     const ktPrefix = s.karat ? `${s.karat} KT ` : '';
-    $('lblMainRate').textContent = `${ktPrefix}Sovereign Rate (8gr)`;
-    $('lblGoldSovereignRate').textContent = `${ktPrefix}Sovereign Rate (8 gr)`;
+    $('lblMainRate').textContent = `${ktPrefix}Sovereign Rate (8g)`;
+    $('lblGoldSovereignRate').textContent = `${ktPrefix}Sovereign Rate (8 g)`;
     $('addMetalGrams').value = formatCurrency(calc.addMetalGrams, 2);
     $('goldSovereignRate').value = formatCurrency(calc.sovereignRate, 2);
     if (activeEl !== $('goldPerGram') && !s.perGramOverride) {
@@ -391,7 +391,7 @@ function recalculateAndRender(activeEl = null) {
   $('wastageGrams').value = formatWeight(calc.wastageGrams, 3);
   $('grossWeight').value = formatWeight(calc.grossWeight, 3);
   $('averageWeight').value = formatWeight(calc.averageWeight, 3);
-  $('cellMetalWeight').textContent = `${formatWeight(calc.grossWeight, 3)} gr`;
+  $('cellMetalWeight').textContent = `${formatWeight(calc.grossWeight, 3)} g`;
 
   // Cost Table
   const metalVal = currentMode === 'gold' ? calc.goldValue : calc.silverValue;

@@ -142,13 +142,13 @@ export function calculateGoldCosting(input) {
   const diamondCostCt = parseNum(input.diamondCostCt);
   const diamondTotal = roundTo(Math.abs(diamondRatePerCt * diamondCostCt), 1);
 
-  // Auto Gem Cutting Wastage: (total non-diamond price per Ct / 100) * user-entered weight (Ct)
+  // Auto Gem Cutting Wastage: total non-diamond price per Ct * user-entered weight (Ct)
   const primaryGemName = (input.gemType || '').split('&')[0].trim().toLowerCase();
   const isPrimaryDiamond = primaryGemName === 'diamond';
   const nonDiamondPricePerCtSum = isPrimaryDiamond ? 0 : Math.abs(gemRatePerCt);
   const gemCuttingWastageWeightCt = roundTo(Math.max(0, parseNum(input.gemCuttingWastageWeightCt)), 3);
   const autoGemCuttingWastage = roundTo(
-    (nonDiamondPricePerCtSum / 100) * gemCuttingWastageWeightCt,
+    nonDiamondPricePerCtSum * gemCuttingWastageWeightCt,
     2
   );
 
@@ -317,7 +317,7 @@ export function calculateSilverCosting(input) {
     (isSecondaryDiamond ? 0 : Math.abs(otherGemRatePerCt));
   const gemCuttingWastageWeightCt = roundTo(Math.max(0, parseNum(input.gemCuttingWastageWeightCt)), 3);
   const autoGemCuttingWastage = roundTo(
-    (nonDiamondPricePerCtSum / 100) * gemCuttingWastageWeightCt,
+    nonDiamondPricePerCtSum * gemCuttingWastageWeightCt,
     2
   );
 
